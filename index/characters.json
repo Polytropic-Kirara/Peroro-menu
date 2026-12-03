@@ -1,0 +1,824 @@
+{
+  "七度 雪乃": {
+    "avatar": "k64.png",
+    "school": "SRT(FOX)"
+  },
+  "吉野 妮可": {
+    "avatar": "10139.webp",
+    "school": "SRT(FOX)"
+  },
+  "高仓 胡桃": {
+    "avatar": "10140.webp",
+    "school": "SRT(FOX)"
+  },
+  "天神山 音葵": {
+    "avatar": "k67.png",
+    "school": "SRT(FOX)"
+  },
+  "月雪 宫子": {
+    "avatar": "10038.webp",
+    "school": "SRT(RABBIT)"
+  },
+  "空井 咲": {
+    "avatar": "20014.webp",
+    "school": "SRT(RABBIT)"
+  },
+  "霞泽 美游": {
+    "avatar": "10039.webp",
+    "school": "SRT(RABBIT)"
+  },
+  "风仓 萌绘": {
+    "avatar": "20018.webp",
+    "school": "SRT(RABBIT)"
+  },
+  "清澄 晶": {
+    "avatar": "k253.png",
+    "school": "七囚人"
+  },
+  "狐坂 若藻": {
+    "avatar": "10033.webp",
+    "school": "七囚人",
+    "aliases": "wakamo"
+  },
+  "申谷 海": {
+    "avatar": "k270.png",
+    "school": "七囚人"
+  },
+  "普拉娜": {
+    "avatar": "k173.png",
+    "school": "什亭之匣"
+  },
+  "阿罗娜": {
+    "avatar": "k104.png",
+    "school": "什亭之匣"
+  },
+  "川流 诗乃": {
+    "avatar": "k193.png",
+    "school": "克罗诺斯(报道部)"
+  },
+  "风卷 舞": {
+    "avatar": "k165.png",
+    "school": "克罗诺斯(报道部)"
+  },
+  "空": {
+    "avatar": "k105.png",
+    "school": "其他"
+  },
+  "笑面教授": {
+    "avatar": "k386.png",
+    "school": "未知"
+  },
+  "奥茹": {
+    "avatar": "k336.png",
+    "school": "十字神明"
+  },
+  "索芙": {
+    "avatar": "k337.png",
+    "school": "十字神明"
+  },
+  "艾因": {
+    "avatar": "k335.png",
+    "school": "十字神明"
+  },
+  "马路库特": {
+    "avatar": "k502.png",
+    "school": "十字神明"
+  },
+  "美甘 尼禄": {
+    "avatar": "16005.png",
+    "school": "千年(C&C)",
+    "aliases": "妮露 neru"
+  },
+  "一之濑 明日奈": {
+    "avatar": "16001.webp",
+    "school": "千年(C&C)"
+  },
+  "室笠 茜": {
+    "avatar": "13000.webp",
+    "school": "千年(C&C)"
+  },
+  "角楯 花凛": {
+    "avatar": "20001.webp",
+    "school": "千年(C&C)"
+  },
+  "飞鸟马 时": {
+    "avatar": "10062.webp",
+    "school": "千年(C&C)"
+  },
+  "乙花 堇": {
+    "avatar": "10012.webp",
+    "school": "千年(体育训练部)"
+  },
+  "野正 莱依": {
+    "avatar": "k342.png",
+    "school": "千年(体育训练部)"
+  },
+  "猫冢 响": {
+    "avatar": "20000.webp",
+    "school": "千年(工程部)"
+  },
+  "白石 歌原": {
+    "avatar": "23004.webp",
+    "school": "千年(工程部)"
+  },
+  "丰见 小鸟": {
+    "avatar": "k211.png",
+    "school": "千年(工程部)"
+  },
+  "天童 凯伊": {
+    "avatar": "k518.png",
+    "school": "千年(特异现象调查部)"
+  },
+  "天童 爱丽丝": {
+    "avatar": "10015.webp",
+    "school": "千年(游戏部)",
+    "aliases": "arisu 爱丽丝"
+  },
+  "才羽 桃井": {
+    "avatar": "13011.webp",
+    "school": "千年(游戏部)",
+    "aliases": "小桃 momoi"
+  },
+  "才羽 绿": {
+    "avatar": "10016.webp",
+    "school": "千年(游戏部)",
+    "aliases": "小绿 midori"
+  },
+  "花冈 柚子": {
+    "avatar": "10018.webp",
+    "school": "千年(游戏部)"
+  },
+  "和泉元 艾米": {
+    "avatar": "10001.webp",
+    "school": "千年(特异现象调查部)"
+  },
+  "明星 日鞠": {
+    "avatar": "20020.webp",
+    "school": "千年(特异现象调查部)"
+  },
+  "各务 千寻": {
+    "avatar": "20013.webp",
+    "school": "千年(真理部)"
+  },
+  "小涂 真纪": {
+    "avatar": "10007.webp",
+    "school": "千年(真理部)"
+  },
+  "小钩 晴": {
+    "avatar": "23003.webp",
+    "school": "千年(真理部)"
+  },
+  "音濑 小玉": {
+    "avatar": "26001.webp",
+    "school": "千年(真理部)"
+  },
+  "早濑 优香": {
+    "avatar": "13010.webp",
+    "school": "千年(研讨会)",
+    "aliases": "100kg yuuka"
+  },
+  "生盐 诺亚": {
+    "avatar": "10052.webp",
+    "school": "千年(研讨会)",
+    "aliases": "书记 noa"
+  },
+  "调月 莉音": {
+    "avatar": "20041.webp",
+    "school": "千年(研讨会)",
+    "aliases": "会长 rio"
+  },
+  "黑崎 小雪": {
+    "avatar": "10063.webp",
+    "school": "千年(研讨会)"
+  },
+  "羽咋 翼": {
+    "avatar": "k587.png",
+    "school": "千年(伪科学部)"
+  },
+  "吾妻 未来": {
+    "avatar": "k661.jpg",
+    "school": "千年(伪科学部)"
+  },
+  "下江 小春": {
+    "avatar": "10020.webp",
+    "school": "圣三一(补课部)"
+  },
+  "伊落 玛丽": {
+    "avatar": "23008.webp",
+    "school": "圣三一(修女会)"
+  },
+  "圣园 未花": {
+    "avatar": "10059.webp",
+    "school": "圣三一(茶会)",
+    "aliases": "mika 咪卡"
+  },
+  "杏山 和纱": {
+    "avatar": "10049.webp",
+    "school": "圣三一(甜点部)",
+    "aliases": "猫猫 kazusa"
+  },
+  "柚鸟 夏": {
+    "avatar": "10029.webp",
+    "school": "圣三一(甜点部)"
+  },
+  "栗村 爱莉": {
+    "avatar": "23000.webp",
+    "school": "圣三一(甜点部)"
+  },
+  "伊原木 好美": {
+    "avatar": "26005.webp",
+    "school": "圣三一(甜点部)"
+  },
+  "桐藤 渚": {
+    "avatar": "20024.webp",
+    "school": "圣三一(茶会)",
+    "aliases": "nagisa"
+  },
+  "河驹风 兰舞": {
+    "avatar": "16018.webp",
+    "school": "圣三一"
+  },
+  "百合园 圣娅": {
+    "avatar": "10110.webp",
+    "school": "圣三一(茶会)",
+    "aliases": "seia"
+  },
+  "歌住 樱子": {
+    "avatar": "10061.webp",
+    "school": "圣三一(修女会)"
+  },
+  "若叶 日向": {
+    "avatar": "10036.webp",
+    "school": "圣三一(修女会)"
+  },
+  "古关 忧": {
+    "avatar": "10035.webp",
+    "school": "圣三一(图书委员会)"
+  },
+  "圆堂 志美子": {
+    "avatar": "26004.webp",
+    "school": "圣三一(图书委员会)"
+  },
+  "朝日 花江": {
+    "avatar": "k98.png",
+    "school": "圣三一(急救医学部)"
+  },
+  "苍森 美弥": {
+    "avatar": "k129.png",
+    "school": "圣三一(急救医学部)"
+  },
+  "鹫见 芹娜": {
+    "avatar": "26003.webp",
+    "school": "圣三一(急救医学部)"
+  },
+  "仲正 一花": {
+    "avatar": "10077.webp",
+    "school": "圣三一(正义委)"
+  },
+  "剑先 鹤城": {
+    "avatar": "10013.webp",
+    "school": "圣三一(正义委)"
+  },
+  "羽川 莲见": {
+    "avatar": "13003.webp",
+    "school": "圣三一(正义委)"
+  },
+  "静山 真白": {
+    "avatar": "20003.webp",
+    "school": "圣三一(正义委)"
+  },
+  "宇泽 玲纱": {
+    "avatar": "10068.webp",
+    "school": "圣三一(自警团)"
+  },
+  "守月 玲美": {
+    "avatar": "k181.png",
+    "school": "圣三一(自警团)"
+  },
+  "浦和 花子": {
+    "avatar": "23007.webp",
+    "school": "圣三一(补课部)"
+  },
+  "白洲 梓": {
+    "avatar": "10019.webp",
+    "school": "圣三一(补课部)"
+  },
+  "阿慈谷 日富美": {
+    "avatar": "10003.webp",
+    "school": "圣三一(补课部)",
+    "aliases": "日步美 浮士德 hifumi"
+  },
+  "漆原 辉夜": {
+    "avatar": "k390.png",
+    "school": "山海经(京剧部)"
+  },
+  "春原 心奈": {
+    "avatar": "10050.webp",
+    "school": "山海经(梅花园)"
+  },
+  "春原 瞬": {
+    "avatar": "10011.webp",
+    "school": "山海经(梅花园)"
+  },
+  "药子 沙耶": {
+    "avatar": "k88.png",
+    "school": "山海经(炼丹部)"
+  },
+  "朱城 瑠美": {
+    "avatar": "10069.webp",
+    "school": "山海经(玄武商会)"
+  },
+  "鹿山 丽情": {
+    "avatar": "10104.webp",
+    "school": "山海经(玄武商会)"
+  },
+  "近卫 南": {
+    "avatar": "10070.webp",
+    "school": "山海经(玄龙门)"
+  },
+  "龙华 妃咲": {
+    "avatar": "20039.webp",
+    "school": "山海经(玄龙门)",
+    "aliases": "kisaki 门主"
+  },
+  "宫内 叶": {
+    "avatar": "k605.png",
+    "school": "山海经(玄龙门)"
+  },
+  "乌头尾 阳子": {
+    "avatar": "k602.png",
+    "school": "山海经(雏鸟组)"
+  },
+  "五百雀 和美": {
+    "avatar": "k601.png",
+    "school": "山海经(雏鸟组)"
+  },
+  "鹰野主 翠子": {
+    "avatar": "k600.png",
+    "school": "山海经(雏鸟组)"
+  },
+  "丹花 伊吹": {
+    "avatar": "16014.webp",
+    "school": "格黑娜(万魔殿)"
+  },
+  "京极 皋月": {
+    "avatar": "20040.webp",
+    "school": "格黑娜(万魔殿)"
+  },
+  "元宫 千秋": {
+    "avatar": "k347.png",
+    "school": "格黑娜(万魔殿)"
+  },
+  "枣 伊吕波": {
+    "avatar": "20016.webp",
+    "school": "格黑娜(万魔殿)",
+    "aliases": "168 iroha"
+  },
+  "羽沼 真琴": {
+    "avatar": "20033.webp",
+    "school": "格黑娜(万魔殿)"
+  },
+  "夜樱 绮良良": {
+    "avatar": "k163.png",
+    "school": "格黑娜(亮闪闪部)"
+  },
+  "旗见 绘里香": {
+    "avatar": "k159.png",
+    "school": "格黑娜(亮闪闪部)"
+  },
+  "爱清 枫香": {
+    "avatar": "23001.webp",
+    "school": "格黑娜(供给部)"
+  },
+  "牛牧 朱莉": {
+    "avatar": "26002.webp",
+    "school": "格黑娜(供给部)"
+  },
+  "伊草 遥香": {
+    "avatar": "16000.webp",
+    "school": "格黑娜(便利屋)"
+  },
+  "浅黄 睦月": {
+    "avatar": "13006.webp",
+    "school": "格黑娜(便利屋)"
+  },
+  "陆八魔 阿露": {
+    "avatar": "10000.webp",
+    "school": "格黑娜(便利屋)",
+    "aliases": "阿鲁 社长 aru"
+  },
+  "鬼方 佳代子": {
+    "avatar": "13005.webp",
+    "school": "格黑娜(便利屋)"
+  },
+  "冰室 濑名": {
+    "avatar": "20012.webp",
+    "school": "格黑娜(急救部)"
+  },
+  "下仓 惠": {
+    "avatar": "10060.webp",
+    "school": "格黑娜(温泉开发部)"
+  },
+  "鬼怒川 霞": {
+    "avatar": "k660.png",
+    "school": "格黑娜(温泉开发部)"
+  },
+  "狮子堂 泉": {
+    "avatar": "10009.webp",
+    "school": "格黑娜(美食研)"
+  },
+  "赤司 淳子": {
+    "avatar": "k103.png",
+    "school": "格黑娜(美食研)"
+  },
+  "鳄渊 明里": {
+    "avatar": "13002.webp",
+    "school": "格黑娜(美食研)"
+  },
+  "黑馆 晴奈": {
+    "avatar": "10002.webp",
+    "school": "格黑娜(美食研)"
+  },
+  "天雨 亚子": {
+    "avatar": "20008.webp",
+    "school": "格黑娜(风纪委)"
+  },
+  "火宫 千夏": {
+    "avatar": "26000.webp",
+    "school": "格黑娜(风纪委)"
+  },
+  "空崎 日奈": {
+    "avatar": "10004.webp",
+    "school": "格黑娜(风纪委)",
+    "aliases": "阳奈 hina"
+  },
+  "银镜 伊织": {
+    "avatar": "10006.webp",
+    "school": "格黑娜(风纪委)"
+  },
+  "降旗 真由美": {
+    "avatar": "k616.png",
+    "school": "格黑娜(复兴委员会)"
+  },
+  "明乐 可怜": {
+    "avatar": "k617.png",
+    "school": "格黑娜(复兴委员会)"
+  },
+  "五十岚 憧子": {
+    "avatar": "k618.png",
+    "school": "格黑娜(复兴委员会)"
+  },
+  "朝雾 周防": {
+    "avatar": "k367.png",
+    "school": "海兰德铁道学院"
+  },
+  "橘 光": {
+    "avatar": "10117.webp",
+    "school": "海兰德铁道学院"
+  },
+  "橘 望": {
+    "avatar": "10118.webp",
+    "school": "海兰德铁道学院"
+  },
+  "内海 青叶": {
+    "avatar": "16017.webp",
+    "school": "海兰德铁道学院"
+  },
+  "小森 墨华": {
+    "avatar": "k613.png",
+    "school": "奥德赛海洋学校(三叉戟)"
+  },
+  "小百合": {
+    "avatar": "k619.png",
+    "school": "奥德赛海洋学校(潜水部)"
+  },
+  "渡海 心": {
+    "avatar": "k620.png",
+    "school": "奥德赛海洋学校(潜水部)"
+  },
+  "渊上 琴音": {
+    "avatar": "k621.png",
+    "school": "奥德赛海洋学校(潜水部)"
+  },
+  "玛琪娜": {
+    "avatar": "k622.png",
+    "school": "奥德赛海洋学校(潜水部)"
+  },
+  "护守 七海": {
+    "avatar": "k627.png",
+    "school": "奥德赛海洋学校"
+  },
+  "海路 凑": {
+    "avatar": "k628.png",
+    "school": "奥德赛海洋学校(舰岛)"
+  },
+  "灯下 亚美": {
+    "avatar": "k629.png",
+    "school": "奥德赛海洋学校(舰岛)"
+  },
+  "船守 早苗": {
+    "avatar": "k630.png",
+    "school": "奥德赛海洋学校(医务室)"
+  },
+  "千石 美月": {
+    "avatar": "k631.png",
+    "school": "奥德赛海洋学校"
+  },
+  "樱井 美代": {
+    "avatar": "10127.webp",
+    "school": "狂猎(特殊交易部)"
+  },
+  "若狭 冬": {
+    "avatar": "10128.webp",
+    "school": "狂猎(特殊交易部)",
+    "aliases": "冬优 fuyu"
+  },
+  "薄叶 律": {
+    "avatar": "20050.webp",
+    "school": "狂猎(特殊交易部)"
+  },
+  "椎名 纺": {
+    "avatar": "k372.png",
+    "school": "狂猎(神秘学研究会)"
+  },
+  "白尾 绘里": {
+    "avatar": "10125.webp",
+    "school": "狂猎(神秘学研究会)",
+    "aliases": "艾利 eri"
+  },
+  "衣斐 莱娜": {
+    "avatar": "k550.png",
+    "school": "狂猎(神秘学研究会)"
+  },
+  "板垣 庚": {
+    "avatar": "10126.webp",
+    "school": "狂猎(神秘学研究会)"
+  },
+  "裕美": {
+    "avatar": "k562.png",
+    "school": "狂猎(舍监队)"
+  },
+  "小城 小夜": {
+    "avatar": "k651.png",
+    "school": "狂猎(舍监队)",
+    "aliases": "sayo"
+  },
+  "云类鹫 爱美": {
+    "avatar": "k555.png",
+    "school": "狂猎(艺术评议会)",
+    "aliases": "真奈美 学美 manami 艺术评议会会长"
+  },
+  "云林院 丽": {
+    "avatar": "k649.png",
+    "school": "狂猎(艺术评议会)",
+    "aliases": "乌拉拉 丽良 urara 艺术评议会副会长"
+  },
+  "久远寺 卡农": {
+    "avatar": "k650.png",
+    "school": "狂猎(艺术评议会)",
+    "aliases": "kanon 花音 奏音"
+  },
+  "中务 桐乃": {
+    "avatar": "13012.webp",
+    "school": "瓦尔基里"
+  },
+  "合欢垣 吹雪": {
+    "avatar": "16008.webp",
+    "school": "瓦尔基里"
+  },
+  "尾刃 康娜": {
+    "avatar": "20023.webp",
+    "school": "瓦尔基里"
+  },
+  "志真 心华": {
+    "avatar": "k378.png",
+    "school": "瓦尔基里"
+  },
+  "监原 美铃": {
+    "avatar": "k588.png",
+    "school": "瓦尔基里"
+  },
+  "葛叶": {
+    "avatar": "k174.png",
+    "school": "百鬼夜行"
+  },
+  "勇美 枫": {
+    "avatar": "20015.webp",
+    "school": "百鬼夜行(修行部)"
+  },
+  "春日 椿": {
+    "avatar": "13009.webp",
+    "school": "百鬼夜行(修行部)"
+  },
+  "水羽 三森": {
+    "avatar": "10034.webp",
+    "school": "百鬼夜行(修行部)"
+  },
+  "久田 泉奈": {
+    "avatar": "10014.webp",
+    "school": "百鬼夜行(忍术部)"
+  },
+  "千鸟 满": {
+    "avatar": "16009.webp",
+    "school": "百鬼夜行(忍术部)"
+  },
+  "大野 月咏": {
+    "avatar": "10040.webp",
+    "school": "百鬼夜行(忍术部)"
+  },
+  "不破 莲华": {
+    "avatar": "10082.webp",
+    "school": "百鬼夜行(百花缭乱)"
+  },
+  "勘解由小路 紫": {
+    "avatar": "10081.webp",
+    "school": "百鬼夜行(百花缭乱)"
+  },
+  "御稜 名草": {
+    "avatar": "10119.webp",
+    "school": "百鬼夜行(百花缭乱)"
+  },
+  "桐生 桔梗": {
+    "avatar": "10083.webp",
+    "school": "百鬼夜行(百花缭乱)"
+  },
+  "七稜 菖蒲": {
+    "avatar": "k529.png",
+    "school": "百鬼夜行(百花缭乱)"
+  },
+  "朝比奈 菲娜": {
+    "avatar": "16004.webp",
+    "school": "百鬼夜行(节庆部)"
+  },
+  "河和 静子": {
+    "avatar": "23006.webp",
+    "school": "百鬼夜行(节庆部)"
+  },
+  "里滨 海夏": {
+    "avatar": "k127.png",
+    "school": "百鬼夜行(节庆部)"
+  },
+  "土生 蓟": {
+    "avatar": "k530.png",
+    "school": "百鬼夜行(花鸟风月)"
+  },
+  "箭吹 棕榈": {
+    "avatar": "k321.png",
+    "school": "百鬼夜行(花鸟风月)"
+  },
+  "雏芥子(虞姬)": {
+    "avatar": "k331.png",
+    "school": "百鬼夜行(花鸟风月)"
+  },
+  "和乐 千世": {
+    "avatar": "13001.webp",
+    "school": "百鬼夜行(阴阳部)"
+  },
+  "天地 妮娅": {
+    "avatar": "k126.png",
+    "school": "百鬼夜行(阴阳部)"
+  },
+  "桑上 果穗": {
+    "avatar": "10065.webp",
+    "school": "百鬼夜行(阴阳部)"
+  },
+  "七神 凛": {
+    "avatar": "k183.png",
+    "school": "联邦学生会"
+  },
+  "不知火 花耶": {
+    "avatar": "k169.png",
+    "school": "联邦学生会"
+  },
+  "岩仓 步美": {
+    "avatar": "k168.png",
+    "school": "联邦学生会"
+  },
+  "扇喜 葵": {
+    "avatar": "k171.png",
+    "school": "联邦学生会"
+  },
+  "李": {
+    "avatar": "k276.png",
+    "school": "联邦学生会"
+  },
+  "灰音": {
+    "avatar": "k275.png",
+    "school": "联邦学生会"
+  },
+  "由良木 桃香": {
+    "avatar": "k184.png",
+    "school": "联邦学生会"
+  },
+  "三善 贵音": {
+    "avatar": "10131.webp",
+    "school": "赤冬(出版部)"
+  },
+  "佐城 巴": {
+    "avatar": "16007.webp",
+    "school": "赤冬(事务局)"
+  },
+  "池仓 玛丽娜": {
+    "avatar": "k45.png",
+    "school": "赤冬(事务局)"
+  },
+  "秋泉 红叶": {
+    "avatar": "13013.webp",
+    "school": "赤冬(知识解放战线)"
+  },
+  "荒槇 八云": {
+    "avatar": "k309.png",
+    "school": "赤冬(出版部)"
+  },
+  "连河 切里诺": {
+    "avatar": "10017.webp",
+    "school": "赤冬(事务局)"
+  },
+  "天见 和香": {
+    "avatar": "26006.webp",
+    "school": "赤冬(227特别班)"
+  },
+  "间宵 时雨": {
+    "avatar": "10055.webp",
+    "school": "赤冬(227特别班)"
+  },
+  "安守 实梨": {
+    "avatar": "20026.webp",
+    "school": "赤冬(劳务部)"
+  },
+  "姬木 梅露": {
+    "avatar": "k264.png",
+    "school": "赤冬(知识解放战线)"
+  },
+  "仁木 安娜": {
+    "avatar": "k662.png",
+    "school": "赤冬(183特别班)"
+  },
+  "二木 叶莲娜": {
+    "avatar": "k663.png",
+    "school": "赤冬(183特别班)"
+  },
+  "古畑 兰娜": {
+    "avatar": "k6641.png",
+    "school": "赤冬(183特别班)"
+  },
+  "十六夜 野宫": {
+    "avatar": "13004.webp",
+    "school": "阿拜多斯"
+  },
+  "奥空 绫音": {
+    "avatar": "23005.webp",
+    "school": "阿拜多斯"
+  },
+  "小鸟游 星野": {
+    "avatar": "10005.webp",
+    "school": "阿拜多斯",
+    "aliases": "大叔 hoshino"
+  },
+  "栀子 梦": {
+    "avatar": "k288.png",
+    "school": "阿拜多斯"
+  },
+  "砂狼 白子": {
+    "avatar": "10010.webp",
+    "school": "阿拜多斯",
+    "aliases": "shiroko"
+  },
+  "砂狼 白子(色彩)": {
+    "avatar": "10100.webp",
+    "school": "阿拜多斯",
+    "aliases": "黑子 恐怖白子 kuroko"
+  },
+  "黑见 芹香": {
+    "avatar": "13008.webp",
+    "school": "阿拜多斯"
+  },
+  "戒野 美咲": {
+    "avatar": "10041.webp",
+    "school": "阿里乌斯"
+  },
+  "梯 昴": {
+    "avatar": "10130.webp",
+    "school": "阿里乌斯(尼科米底亚分队)"
+  },
+  "槌永 日和": {
+    "avatar": "20017.webp",
+    "school": "阿里乌斯"
+  },
+  "秤 亚津子": {
+    "avatar": "10042.webp",
+    "school": "阿里乌斯"
+  },
+  "立木 迈亚": {
+    "avatar": "k558.png",
+    "school": "阿里乌斯(尼科米底亚分队)"
+  },
+  "锭前 纱织": {
+    "avatar": "10048.webp",
+    "school": "阿里乌斯"
+  },
+  "美甘 宁瑠": {
+    "avatar": "k138.png",
+    "school": ""
+  }
+}

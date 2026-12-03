@@ -2398,247 +2398,41 @@
       }
 
 
-      // 角色名 → 学生头像 ID 映射（头像来自 SchaleDB 游戏素材，NPC/未实装角色使用佩洛洛占位）
-      const CHAR_AVATAR = {
-        "吉野 妮可": 10139,
-        "高仓 胡桃": 10140,
-        "月雪 宫子": 10038,
-        "空井 咲": 20014,
-        "霞泽 美游": 10039,
-        "风仓 萌绘": 20018,
-        "狐坂 若藻": 10033,
-        "一之濑 明日奈": 16001,
-        "室笠 茜": 13000,
-        "角楯 花凛": 20001,
-        "飞鸟马 时": 10062,
-        "乙花 堇": 10012,
-        "猫冢 响": 20000,
-        "白石 歌原": 23004,
-        "天童 爱丽丝": 10015,
-        "才羽 桃井": 13011,
-        "才羽 绿": 10016,
-        "花冈 柚子": 10018,
-        "和泉元 艾米": 10001,
-        "明星 日鞠": 20020,
-        "各务 千寻": 20013,
-        "小涂 真纪": 10007,
-        "小钩 晴": 23003,
-        "音濑 小玉": 26001,
-        "早濑 优香": 13010,
-        "生盐 诺亚": 10052,
-        "调月 莉音": 20041,
-        "黑崎 小雪": 10063,
-        "下江 小春": 10020,
-        "伊落 玛丽": 23008,
-        "圣园 未花": 10059,
-        "杏山 和纱": 10049,
-        "柚鸟 夏": 10029,
-        "栗村 爱莉": 23000,
-        "伊原木 好美": 26005,
-        "桐藤 渚": 20024,
-        "河驹风 兰舞": 16018,
-        "百合园 圣娅": 10110,
-        "歌住 樱子": 10061,
-        "若叶 日向": 10036,
-        "古关 忧": 10035,
-        "圆堂 志美子": 26004,
-        "鹫见 芹娜": 26003,
-        "仲正 一花": 10077,
-        "剑先 鹤城": 10013,
-        "羽川 莲见": 13003,
-        "静山 真白": 20003,
-        "宇泽 玲纱": 10068,
-        "浦和 花子": 23007,
-        "白洲 梓": 10019,
-        "阿慈谷 日富美": 10003,
-        "春原 心奈": 10050,
-        "春原 瞬": 10011,
-        "朱城 瑠美": 10069,
-        "鹿山 丽情": 10104,
-        "近卫 南": 10070,
-        "龙华 妃咲": 20039,
-        "丹花 伊吹": 16014,
-        "京极 皋月": 20040,
-        "枣 伊吕波": 20016,
-        "羽沼 真琴": 20033,
-        "爱清 枫香": 23001,
-        "牛牧 朱莉": 26002,
-        "伊草 遥香": 16000,
-        "浅黄 睦月": 13006,
-        "陆八魔 阿露": 10000,
-        "鬼方 佳代子": 13005,
-        "冰室 濑名": 20012,
-        "下仓 惠": 10060,
-        "狮子堂 泉": 10009,
-        "鳄渊 明里": 13002,
-        "黑馆 晴奈": 10002,
-        "天雨 亚子": 20008,
-        "火宫 千夏": 26000,
-        "空崎 日奈": 10004,
-        "银镜 伊织": 10006,
-        "橘 光": 10117,
-        "橘 望": 10118,
-        "内海 青叶": 16017,
-        "樱井 美代": 10127,
-        "若狭 冬": 10128,
-        "薄叶 律": 20050,
-        "白尾 绘里": 10125,
-        "板垣 庚": 10126,
-        "中务 桐乃": 13012,
-        "合欢垣 吹雪": 16008,
-        "尾刃 康娜": 20023,
-        "勇美 枫": 20015,
-        "春日 椿": 13009,
-        "水羽 三森": 10034,
-        "久田 泉奈": 10014,
-        "千鸟 满": 16009,
-        "大野 月咏": 10040,
-        "不破 莲华": 10082,
-        "勘解由小路 紫": 10081,
-        "御稜 名草": 10119,
-        "桐生 桔梗": 10083,
-        "朝比奈 菲娜": 16004,
-        "河和 静子": 23006,
-        "和乐 千世": 13001,
-        "桑上 果穗": 10065,
-        "三善 贵音": 10131,
-        "佐城 巴": 16007,
-        "秋泉 红叶": 13013,
-        "连河 切里诺": 10017,
-        "天见 和香": 26006,
-        "间宵 时雨": 10055,
-        "安守 实梨": 20026,
-        "十六夜 野宫": 13004,
-        "奥空 绫音": 23005,
-        "小鸟游 星野": 10005,
-        "砂狼 白子": 10010,
-        "砂狼 白子(色彩)": 10100,
-        "黑见 芹香": 13008,
-        "戒野 美咲": 10041,
-        "梯 昴": 10130,
-        "槌永 日和": 20017,
-        "秤 亚津子": 10042,
-        "锭前 纱织": 10048,
-      };
-      // Kivo wiki 鉴赏栏差分头像（NPC / 未实装 / 音译不同的角色，取图集第一张差分）
-      const KIVO_AVATAR = {
-        "美甘 尼禄": "16005.png",
-        "七度 雪乃": "k64.png",
-        "天神山 音葵": "k67.png",
-        "清澄 晶": "k253.png",
-        "申谷 海": "k270.png",
-        "普拉娜": "k173.png",
-        "阿罗娜": "k104.png",
-        "川流 诗乃": "k193.png",
-        "风卷 舞": "k165.png",
-        "空": "k105.png",
-        "奥茹": "k336.png",
-        "索芙": "k337.png",
-        "马路库特": "k502.png",
-        "野正 莱依": "k342.png",
-        "丰见 小鸟": "k211.png",
-        "天童 凯伊": "k518.png",
-        "朝日 花江": "k98.png",
-        "苍森 美弥": "k129.png",
-        "漆原 辉夜": "k390.png",
-        "宫内 叶": "k605.png",
-        "乌头尾 阳子": "k602.png",
-        "五百雀 和美": "k601.png",
-        "鹰野主 翠子": "k600.png",
-        "旗见 绘里香": "k159.png",
-        "朝雾 周防": "k367.png",
-        "椎名 纺": "k372.png",
-        "衣斐 莱娜": "k550.png",
-        "裕美": "k562.png",
-        "志真 心华": "k378.png",
-        "葛叶": "k174.png",
-        "七稜 菖蒲": "k529.png",
-        "里滨 海夏": "k127.png",
-        "土生 蓟": "k530.png",
-        "箭吹 棕榈": "k321.png",
-        "雏芥子(虞姬)": "k331.png",
-        "不知火 花耶": "k169.png",
-        "岩仓 步美": "k168.png",
-        "扇喜 葵": "k171.png",
-        "李": "k276.png",
-        "灰音": "k275.png",
-        "由良木 桃香": "k184.png",
-        "池仓 玛丽娜": "k45.png",
-        "荒槇 八云": "k309.png",
-        "姬木 梅露": "k264.png",
-        "栀子 梦": "k288.png",
-        "立木 迈亚": "k558.png",
-        "七神 凛": "k183.png",
-        "美甘 宁瑠": "k138.png",
-        "羽咋 翼": "k587.png",
-        "守月 玲美": "k181.png",
-        "药子 沙耶": "k88.png",
-        "元宫 千秋": "k347.png",
-        "夜樱 绮良良": "k163.png",
-        "赤司 淳子": "k103.png",
-        "天地 妮娅": "k126.png",
-        "笑面教授": "k386.png",
-        "艾因": "k335.png",
-        "监原 美铃": "k588.png",
-        "降旗 真由美": "k616.png",
-        "明乐 可怜": "k617.png",
-        "五十岚 憧子": "k618.png",
-        "小森 墨华": "k613.png",
-        "小百合": "k619.png",
-        "渡海 心": "k620.png",
-        "渊上 琴音": "k621.png",
-        "玛琪娜": "k622.png",
-        "护守 七海": "k627.png",
-        "海路 凑": "k628.png",
-        "灯下 亚美": "k629.png",
-        "船守 早苗": "k630.png",
-        "千石 美月": "k631.png",
-        "吾妻 未来": "k661.jpg",
-        "鬼怒川 霞": "k660.png",
-        "仁木 安娜": "k662.png",
-        "二木 叶莲娜": "k663.png",
-        "古畑 兰娜": "k6641.png",
-        "云类鹫 爱美": "k555.png",
-        "云林院 丽": "k649.png",
-        "久远寺 卡农": "k650.png",
-        "小城 小夜": "k651.png",
-      };
-      function avatarFor(key) {
-        const id = CHAR_AVATAR[key];
-        if (id) return "assets/avatars/" + id + ".webp";
-        const kf = KIVO_AVATAR[key];
-        return kf ? "assets/avatars/" + kf : "assets/favicon.png";
+      // 角色基础档案字典（已解耦至 characters.json，同时兼容在 data.json 条目中直接写 avatar / aliases）
+      let characterMeta = {};
+
+      function resolveAvatarPath(raw) {
+        if (!raw) return "";
+        const s = String(raw).trim();
+        if (!s) return "";
+        if (/^(https?:)?\/\//.test(s) || s.startsWith("assets/")) return s;
+        if (/^\d+$/.test(s)) return "assets/avatars/" + s + ".webp";
+        return "assets/avatars/" + s;
       }
 
-      // 常见音译 / 外号检索补充映射（不改 data.json 原角色名即可支持别名搜索）
-      const CHAR_ALIASES = {
-        "云类鹫 爱美": "真奈美 学美 manami 艺术评议会会长",
-        "云林院 丽": "乌拉拉 丽良 urara 艺术评议会副会长",
-        "久远寺 卡农": "kanon 花音 奏音",
-        "小城 小夜": "sayo",
-        "白尾 绘里": "艾利 eri",
-        "若狭 冬": "冬优 fuyu",
-        "枣 伊吕波": "168 iroha",
-        "小鸟游 星野": "大叔 hoshino",
-        "阿慈谷 日富美": "日步美 浮士德 hifumi",
-        "圣园 未花": "mika 咪卡",
-        "杏山 和纱": "猫猫 kazusa",
-        "早濑 优香": "100kg yuuka",
-        "生盐 诺亚": "书记 noa",
-        "调月 莉音": "会长 rio",
-        "天童 爱丽丝": "arisu 爱丽丝",
-        "才羽 桃井": "小桃 momoi",
-        "才羽 绿": "小绿 midori",
-        "空崎 日奈": "阳奈 hina",
-        "陆八魔 阿露": "阿鲁 社长 aru",
-        "龙华 妃咲": "kisaki 门主",
-        "百合园 圣娅": "seia",
-        "桐藤 渚": "nagisa",
-        "狐坂 若藻": "wakamo",
-        "美甘 尼禄": "妮露 neru",
-        "砂狼 白子": "shiroko",
-        "砂狼 白子(色彩)": "黑子 恐怖白子 kuroko",
-      };
+      function avatarFor(key, item) {
+        const cleanKey = String(key || "").trim();
+        const direct = item && item.avatar ? resolveAvatarPath(item.avatar) : "";
+        if (direct) return direct;
+        const meta = characterMeta[cleanKey];
+        const fromMeta = meta && meta.avatar ? resolveAvatarPath(meta.avatar) : "";
+        return fromMeta || "assets/favicon.png";
+      }
+
+      function aliasFor(key, item) {
+        const cleanKey = String(key || "").trim();
+        const parts = [];
+        if (item && item.aliases) parts.push(item.aliases);
+        if (characterMeta[cleanKey]?.aliases) parts.push(characterMeta[cleanKey].aliases);
+        return parts.join(" ");
+      }
+
+      function normalizeSchoolTag(val) {
+        return String(val || "")
+          .trim()
+          .replace(/（/g, "(")
+          .replace(/）/g, ")");
+      }
 
       let database = {};
       let wishData = [];
@@ -2728,11 +2522,18 @@
         }
       }
 
-      // --- 2. 异步数据加载 ---
+      // --- 2. 异步数据加载（并行读取皮表数据 data.json 与角色档案字典 characters.json） ---
       async function loadData() {
         try {
-          const response = await fetch("data.json?t=" + Math.floor(Date.now() / 60000));
-          const data = await response.json();
+          const bust = "?t=" + Math.floor(Date.now() / 60000);
+          const [dataRes, charRes] = await Promise.all([
+            fetch("data.json" + bust),
+            fetch("characters.json" + bust).catch(() => null),
+          ]);
+          const data = await dataRes.json();
+          if (charRes && charRes.ok) {
+            characterMeta = (await charRes.json()) || {};
+          }
 
           database = data.database || {};
           wishData = data.wishData || [];
@@ -2809,7 +2610,7 @@
         for (const key in database) {
           const item = database[key];
           if (!isValidStudentEntry(key, item)) continue;
-          const val = item.tags?.school;
+          const val = normalizeSchoolTag(item.tags?.school);
           if (!val || val === "分割线" || val === "隐藏") continue;
           if (curAcademy !== "all" && academyInfoFor(val).key !== curAcademy) continue;
           uniqueValues.add(val);
@@ -2911,16 +2712,17 @@
 
         const frag = document.createDocumentFragment();
 
-        for (const key in database) {
-          const item = database[key];
-          if (!isValidStudentEntry(key, item)) continue;
+        for (const rawKey in database) {
+          const item = database[rawKey];
+          if (!isValidStudentEntry(rawKey, item)) continue;
+          const key = rawKey.trim();
 
-          const schoolVal = item.tags?.school || "";
+          const schoolVal = normalizeSchoolTag(item.tags?.school);
           if (curAcademy !== "all" && academyInfoFor(schoolVal).key !== curAcademy) {
             continue;
           }
 
-          const aliasStr = CHAR_ALIASES[key] || "";
+          const aliasStr = aliasFor(key, item);
           const isTextMatch =
             !searchText ||
             key.toLowerCase().includes(searchText) ||
@@ -2938,10 +2740,15 @@
           let isFilterMatch = true;
           for (const fKey in activeFilters) {
             const reqVal = activeFilters[fKey];
-            const itemVal = item.tags ? item.tags[fKey] || "" : "";
+            const itemVal = item.tags ? String(item.tags[fKey] || "").trim() : "";
 
             if (fKey === "length") {
-              if (!itemVal.split("/").map((s) => s.trim()).includes(reqVal)) {
+              if (!itemVal.split(/[\/／、,，]/).map((s) => s.trim()).includes(reqVal)) {
+                isFilterMatch = false;
+                break;
+              }
+            } else if (fKey === "school") {
+              if (normalizeSchoolTag(itemVal) !== reqVal) {
                 isFilterMatch = false;
                 break;
               }
@@ -3022,7 +2829,7 @@
         const itemDiv = document.createElement("div");
         itemDiv.className = "result-item";
 
-        const schoolVal = data.tags?.school || "";
+        const schoolVal = normalizeSchoolTag(data.tags?.school);
         const acInfo = academyInfoFor(schoolVal);
         itemDiv.style.setProperty("--school-color", acInfo.color);
         itemDiv.style.setProperty("--school-soft", acInfo.soft);
@@ -3077,7 +2884,7 @@
           ${watermarkHtml}
           <div class="result-row">
             <div class="avatar-wrap">
-              <img class="result-avatar" src="${avatarFor(key)}" alt="" loading="lazy" onerror="this.src='assets/favicon.png';this.onerror=null;">
+              <img class="result-avatar" src="${avatarFor(key, data)}" alt="" loading="lazy" onerror="this.src='assets/favicon.png';this.onerror=null;">
               <span class="avatar-dot" style="background:${isUnoccupied ? "#10b981" : acInfo.color}"></span>
             </div>
             <div class="result-body">

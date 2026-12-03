@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>什亭之匣 · 皮表可视化维护台 | PERORO ADMIN</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --ba-blue: #128afa;
+        --ba-cyan: #00c2f7;
+        --ba-navy: #162a45;
+        --ba-text: #1f3147;
+        --ba-sub: #5b708b;
+        --bg: #eef5fc;
+        --card: #ffffff;
+        --border: #dbe7f4;
+        --danger: #ef4444;
+        --ok: #10b981;
+        --warn: #f59e0b;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: linear-gradient(135deg, #dceeff 0%, #eef5fc 55%, #fde8f5 100%);
+        color: var(--ba-text);
+        min-height: 100vh;
+        padding: 16px;
+      }
+      .shell {
+        max-width: 1260px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(14px);
+        border: 1px solid #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 18px 45px rgba(22, 42, 69, 0.12);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100vh - 32px);
+      }
+      .top-strip {
+        height: 5px;
+        background: linear-gradient(90deg, var(--ba-blue), var(--ba-cyan), #ff7bbf);
+      }
+      .header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--border);
+        background: rgba(248, 251, 255, 0.9);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand h1 {
+        font-size: 17px;
+        color: var(--ba-navy);
+        font-weight: 800;
+      }
+      .pill {
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(18, 138, 250, 0.12);
+        color: var(--ba-blue);
+      }
+      .pill.dirty {
+        background: rgba(245, 158, 11, 0.16);
+        color: #d97706;
+      }
+      .pill.ok {
+        background: rgba(16, 185, 129, 0.15);
+        color: #059669;
+      }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      button, .btn-link {
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 8px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: #ffffff;
+        color: var(--ba-navy);
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.18s;
+      }
+      button:hover, .btn-link:hover {
+        border-color: var(--ba-blue);
+        color: var(--ba-blue);
+      }
+      button.primary {
+        background: linear-gradient(135deg, var(--ba-blue), var(--ba-cyan));
+        color: #ffffff;
+        border-color: transparent;
+      }
+      button.primary:hover {
+        box-shadow: 0 4px 12px rgba(18, 138, 250, 0.32);
+        color: #ffffff;
+      }
+      button.danger {
+        color: var(--danger);
+        border-color: rgba(239, 68, 68, 0.3);
+      }
+      button.danger:hover {
+        background: rgba(239, 68, 68, 0.08);
+        border-color: var(--danger);
+      }
+
+      .tabs-bar {
+        display: flex;
+        gap: 8px;
+        padding: 10px 20px;
+        border-bottom: 1px solid var(--border);
+        background: #f8fbff;
+        flex-wrap: wrap;
+      }
+      .tab-btn.active {
+        background: var(--ba-navy);
+        color: #ffffff;
+        border-color: var(--ba-navy);
+      }
+
+      .workspace {
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        flex: 1;
+        min-height: 0;
+      }
+      .sidebar {
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        background: #fbfdff;
+        max-height: calc(100vh - 165px);
+      }
+      .side-filters {
+        padding: 12px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      input[type="text"], textarea, select {
+        font-family: inherit;
+        font-size: 13.5px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        border: 1px solid #cbd9ec;
+        background: #ffffff;
+        color: var(--ba-text);
+        outline: none;
+        width: 100%;
+      }
+      input[type="text"]:focus, textarea:focus, select:focus {
+        border-color: var(--ba-blue);
+        box-shadow: 0 0 0 3px rgba(18, 138, 250, 0.12);
+      }
+      .seg-row {
+        display: flex;
+        gap: 4px;
+      }
+      .seg-row button {
+        flex: 1;
+        justify-content: center;
+        padding: 6px 4px;
+        font-size: 12px;
+      }
+      .seg-row button.active {
+        background: var(--ba-blue);
+        color: #ffffff;
+        border-color: transparent;
+      }
+      .char-list {
+        overflow-y: auto;
+        flex: 1;
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .char-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: 11px;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: all 0.15s;
+      }
+      .char-row:hover {
+        background: #eef6ff;
+      }
+      .char-row.active {
+        background: #e1f0ff;
+        border-color: var(--ba-blue);
+      }
+      .char-row img {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #e2ecf7;
+        flex-shrink: 0;
+      }
+      .char-meta {
+        flex: 1;
+        min-width: 0;
+      }
+      .char-name {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--ba-navy);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .char-sub {
+        font-size: 11.5px;
+        color: var(--ba-sub);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .dot.free { background: var(--ok); }
+      .dot.busy { background: var(--ba-blue); }
+
+      .main-pane {
+        padding: 20px 24px;
+        overflow-y: auto;
+        max-height: calc(100vh - 165px);
+      }
+      .panel-section { display: none; }
+      .panel-section.active { display: block; }
+
+      .card-box {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px 20px;
+        margin-bottom: 16px;
+        box-shadow: 0 4px 14px rgba(22, 42, 69, 0.04);
+      }
+      .card-box h2 {
+        font-size: 16px;
+        color: var(--ba-navy);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .field {
+        margin-bottom: 13px;
+      }
+      .field label {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--ba-sub);
+        margin-bottom: 6px;
+      }
+      .caps-group {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .cap-check {
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+        user-select: none;
+      }
+      .cap-check.checked {
+        background: var(--ba-blue);
+        color: #ffffff;
+        border-color: transparent;
+      }
+      .hint {
+        font-size: 12px;
+        color: var(--ba-sub);
+        line-height: 1.5;
+      }
+      .wish-item-row {
+        display: grid;
+        grid-template-columns: 180px 1fr auto;
+        gap: 10px;
+        margin-bottom: 10px;
+        align-items: center;
+      }
+      #toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--ba-navy);
+        color: #ffffff;
+        padding: 10px 20px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s;
+        z-index: 999;
+      }
+      #toast.show { opacity: 1; }
+
+      @media (max-width: 860px) {
+        .workspace { grid-template-columns: 1fr; }
+        .sidebar { max-height: 300px; border-right: none; border-bottom: 1px solid var(--border); }
+        .main-pane { max-height: none; }
+        .grid-2, .wish-item-row { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <div class="top-strip"></div>
+      <div class="header">
+        <div class="brand">
+          <a href="./" class="btn-link" title="返回前台主页">← 返回主页</a>
+          <h1>SCHALE · 皮表可视化维护台</h1>
+          <span id="statsPill" class="pill">读取中...</span>
+          <span id="changePill" class="pill ok">未修改</span>
+        </div>
+        <div class="toolbar">
+          <label class="btn-link" style="cursor:pointer;">
+            📂 导入本地 JSON
+            <input type="file" id="importFile" accept=".json" style="display:none" />
+          </label>
+          <button type="button" onclick="copyJsonAndOpenGithub()">📋 复制 JSON 并打开 GitHub dev 编辑页</button>
+          <button type="button" class="primary" onclick="downloadDataJson()">💾 下载标准 data.json</button>
+        </div>
+      </div>
+
+      <div class="tabs-bar">
+        <button type="button" class="tab-btn active" onclick="switchTab('editTab', this)">✏️ 单角色编辑 / 下皮</button>
+        <button type="button" class="tab-btn" onclick="switchTab('auditImportTab', this)">📥 粘贴审核卡一键入驻</button>
+        <button type="button" class="tab-btn" onclick="switchTab('swapTab', this)">🔄 安全换皮迁移 (A → B)</button>
+        <button type="button" class="tab-btn" onclick="switchTab('addCharTab', this)">➕ 新增角色</button>
+        <button type="button" class="tab-btn" onclick="switchTab('wishTab', this)">💌 许愿墙管理</button>
+        <button type="button" class="tab-btn" onclick="switchTab('healthTab', this)">🩺 数据防错体检</button>
+      </div>
+
+      <div class="workspace">
+        <div class="sidebar">
+          <div class="side-filters">
+            <input type="text" id="sideSearch" placeholder="搜索角色名 / 外号 / 学院..." />
+            <div class="seg-row" id="sideSeg">
+              <button type="button" class="active" data-mode="all" onclick="setSideMode('all', this)">全部</button>
+              <button type="button" data-mode="busy" onclick="setSideMode('busy', this)">已入驻</button>
+              <button type="button" data-mode="free" onclick="setSideMode('free', this)">空皮</button>
+            </div>
+          </div>
+          <div id="charList" class="char-list"></div>
+        </div>
+
+        <div class="main-pane">
+          <!-- 1. 单角色编辑 -->
+          <div id="editTab" class="panel-section active">
+            <div class="card-box" id="editorCard">
+              <h2>
+                <span id="edTitle">请在左侧选择一名学生</span>
+                <button type="button" class="danger" id="vacateBtn" onclick="vacateCurrent()" style="display:none">一键下皮（重置为空皮）</button>
+              </h2>
+              <div id="edBody" style="display:none">
+                <div class="grid-2">
+                  <div class="field">
+                    <label>占用状态</label>
+                    <select id="edStatus" onchange="onStatusSelectChange()">
+                      <option value="free">● 空皮（目前无人认领 / 未被占用）</option>
+                      <option value="busy">★ 已入驻（填写下方 XP 与雷区）</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>所属学院/部活（自动锁定防误改，必要时可微调）</label>
+                    <input type="text" id="edSchool" />
+                  </div>
+                </div>
+
+                <div id="busyFields">
+                  <div class="field">
+                    <label>偏好 XP（全角逗号保存时会自动规范为半角 ,）</label>
+                    <textarea id="edXp" rows="2" placeholder="例如：纯爱,百合,调教,足控"></textarea>
+                  </div>
+                  <div class="field">
+                    <label>雷区注意</label>
+                    <textarea id="edWarn" rows="2" placeholder="例如：R18G,黄金,NTR（若无填 无）"></textarea>
+                  </div>
+                  <div class="field">
+                    <label>额外补充说明（选填，无可留空）</label>
+                    <input type="text" id="edExtra" placeholder="除 XP/雷区 外的补充备注..." />
+                  </div>
+                  <div class="grid-2">
+                    <div class="field">
+                      <label>对戏长度（点击多选）</label>
+                      <div class="caps-group" id="edLengths">
+                        <span class="cap-check" data-val="句" onclick="toggleCap(this)">句</span>
+                        <span class="cap-check" data-val="段" onclick="toggleCap(this)">段</span>
+                        <span class="cap-check" data-val="长段" onclick="toggleCap(this)">长段</span>
+                        <span class="cap-check" data-val="屏" onclick="toggleCap(this)">屏</span>
+                      </div>
+                    </div>
+                    <div class="grid-2">
+                      <div class="field">
+                        <label>主动/被动倾向</label>
+                        <select id="edTendency">
+                          <option value="主动">主动</option>
+                          <option value="被动">被动</option>
+                          <option value="皆可">皆可</option>
+                          <option value="皆可(偏主动)">皆可(偏主动)</option>
+                          <option value="皆可(偏被动)">皆可(偏被动)</option>
+                          <option value="待定">待定</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label>地下粮仓</label>
+                        <select id="edContent">
+                          <option value="无粮">无粮</option>
+                          <option value="有粮">★ 有粮</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="margin-top: 10px; display:flex; gap:10px; align-items:center;">
+                  <button type="button" class="primary" onclick="saveCurrentCharacter()">✓ 保存当前角色修改</button>
+                  <span class="hint">提示：可连续修改多名角色，最后点击右上角「下载标准 data.json」或「复制 JSON」一次性提交。</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. 粘贴审核卡一键入驻 -->
+          <div id="auditImportTab" class="panel-section">
+            <div class="card-box">
+              <h2>📥 粘贴【入群审核卡】一键解析入驻</h2>
+              <p class="hint" style="margin-bottom:12px;">
+                直接粘贴新成员从本网站「审核」页复制发来的审核卡全文，系统会自动提取意向角色、倾向、XP、雷区与对戏长度，并将全角标点规范化后写入皮表。
+              </p>
+              <div class="field">
+                <label>粘贴审核卡文本</label>
+                <textarea id="rawAuditText" rows="8" placeholder="【入群审核卡】&#10;--------------------------------&#10;意向角色：云林院 丽&#10;1. 倾向：皆可 (偏被动)&#10;2. XP：纯爱，日常甜饼&#10;3. 雷区：R18G，NTR&#10;4. 长度：句/段&#10;..."></textarea>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label>入驻目标角色（粘贴后若含「意向角色」会自动匹配，也可手动指定）</label>
+                  <select id="auditTargetChar"></select>
+                </div>
+                <div class="field" style="display:flex; align-items:flex-end; gap:10px;">
+                  <button type="button" onclick="parseAuditPreview()">🔍 识别预览</button>
+                  <button type="button" class="primary" onclick="applyAuditToCharacter()">✓ 识别并直接入驻该角色</button>
+                </div>
+              </div>
+              <div id="auditPreviewBox" class="hint"></div>
+            </div>
+          </div>
+
+          <!-- 3. 安全换皮迁移 -->
+          <div id="swapTab" class="panel-section">
+            <div class="card-box">
+              <h2>🔄 月中/月底安全换皮（原角色 → 目标空皮）</h2>
+              <p class="hint" style="margin-bottom:14px;">
+                仅迁移玩家的 XP、雷区、长度、倾向与粮草标记，原角色自动重置为空皮；<strong>双方的所属学院与角色头像严格锁定，彻底杜绝复制粘贴串台！</strong>
+              </p>
+              <div class="grid-2">
+                <div class="field">
+                  <label>迁出：原已入驻角色 (A)</label>
+                  <select id="swapFromSelect"></select>
+                </div>
+                <div class="field">
+                  <label>迁入：目标空皮角色 (B)</label>
+                  <select id="swapToSelect"></select>
+                </div>
+              </div>
+              <button type="button" class="primary" onclick="executeSafeSwap()">⚡ 执行安全换皮迁移</button>
+            </div>
+          </div>
+
+          <!-- 4. 新增角色 -->
+          <div id="addCharTab" class="panel-section">
+            <div class="card-box">
+              <h2>➕ 手动新增角色条目（零代码改动）</h2>
+              <p class="hint" style="margin-bottom:14px;">
+                注：如果在电脑本地维护，更推荐直接运行命令 <code>node scripts/maintain.mjs add-kivo &lt;KivoWiki角色ID&gt; --school "学院(部活)"</code> 自动抓图压缩并写入。若在网页端快速添加，可在此填写（头像文件名与别名会直接写入 <code>data.json</code>，无需修改 <code>index.html</code>）。
+              </p>
+              <div class="grid-2">
+                <div class="field">
+                  <label>插入到哪个学院分区末尾</label>
+                  <select id="newCharSection"></select>
+                </div>
+                <div class="field">
+                  <label>角色标准全名（姓与名之间建议留半角空格，如：云类鹫 爱美）</label>
+                  <input type="text" id="newCharName" placeholder="例如：初田 飞鸟" />
+                </div>
+                <div class="field">
+                  <label>所属学院与部活 (tags.school)</label>
+                  <input type="text" id="newCharSchool" placeholder="例如：七囚人 或 狂猎(艺术评议会)" />
+                </div>
+                <div class="field">
+                  <label>头像文件名（上传到 index/assets/avatars/ 下的文件名，留空则显示默认佩洛洛）</label>
+                  <input type="text" id="newCharAvatar" placeholder="例如：k652.png 或 10145.webp" />
+                </div>
+              </div>
+              <div class="field">
+                <label>搜索别名/常用音译/外号（选填，空格分隔）</label>
+                <input type="text" id="newCharAliases" placeholder="例如：拜金掮客 asuka" />
+              </div>
+              <button type="button" class="primary" onclick="addNewCharacter()">➕ 插入新角色（初始为空皮）</button>
+            </div>
+          </div>
+
+          <!-- 5. 许愿墙管理 -->
+          <div id="wishTab" class="panel-section">
+            <div class="card-box">
+              <h2>
+                <span>💌 许愿墙条目管理（纯文本便签，无需头像）</span>
+                <button type="button" onclick="addWishRow()">+ 新增一条愿望</button>
+              </h2>
+              <div id="wishEditorList"></div>
+            </div>
+          </div>
+
+          <!-- 6. 防错体检 -->
+          <div id="healthTab" class="panel-section">
+            <div class="card-box">
+              <h2>
+                <span>🩺 实时防错体检报告</span>
+                <button type="button" onclick="renderHealthReport()">重新扫描</button>
+              </h2>
+              <div id="healthOutput" class="hint"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script>
+      let fullData = { wishData: [], database: {} };
+      let charMeta = {};
+      let currentKey = "";
+      let sideMode = "all";
+      let isDirty = false;
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.innerText = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function markDirty() {
+        isDirty = true;
+        const pill = document.getElementById("changePill");
+        pill.className = "pill dirty";
+        pill.innerText = "● 有未导出的修改";
+        updateTopStats();
+      }
+
+      function resolveAvatar(key, item) {
+        const raw = (item && item.avatar) || charMeta[key]?.avatar || "";
+        if (!raw) return "assets/favicon.png";
+        if (/^(https?:)?\/\//.test(raw) || raw.startsWith("assets/")) return raw;
+        if (/^\d+$/.test(raw)) return "assets/avatars/" + raw + ".webp";
+        return "assets/avatars/" + raw;
+      }
+
+      function isDivider(key, item) {
+        return !key || !key.trim() || item?.tags?.school === "分割线" || item?.tags?.content === "隐藏";
+      }
+
+      function isFree(item) {
+        return Boolean(item?.desc && item.desc.includes("状态: 未被占用"));
+      }
+
+      async function init() {
+        try {
+          const bust = "?t=" + Date.now();
+          const [dRes, cRes] = await Promise.all([
+            fetch("data.json" + bust),
+            fetch("characters.json" + bust).catch(() => null),
+          ]);
+          fullData = await dRes.json();
+          if (cRes && cRes.ok) charMeta = await cRes.json();
+          refreshAllViews();
+        } catch (err) {
+          showToast("本地直接打开请点击右上角「导入本地 JSON」加载 data.json");
+        }
+      }
+
+      function refreshAllViews() {
+        updateTopStats();
+        renderSideList();
+        populateSelects();
+        renderWishEditor();
+        renderHealthReport();
+        if (currentKey && fullData.database[currentKey]) {
+          selectCharacter(currentKey);
+        }
+      }
+
+      function updateTopStats() {
+        let total = 0, free = 0;
+        for (const [k, v] of Object.entries(fullData.database || {})) {
+          if (isDivider(k, v)) continue;
+          total++;
+          if (isFree(v)) free++;
+        }
+        document.getElementById("statsPill").innerText =
+          `总计 ${total} · 已入驻 ${total - free} · 空皮 ${free}`;
+      }
+
+      function setSideMode(mode, btn) {
+        sideMode = mode;
+        document.querySelectorAll("#sideSeg button").forEach((b) => b.classList.toggle("active", b === btn));
+        renderSideList();
+      }
+
+      function renderSideList() {
+        const q = document.getElementById("sideSearch").value.trim().toLowerCase();
+        const box = document.getElementById("charList");
+        box.innerHTML = "";
+        for (const [k, v] of Object.entries(fullData.database || {})) {
+          if (isDivider(k, v)) continue;
+          const free = isFree(v);
+          if (sideMode === "busy" && free) continue;
+          if (sideMode === "free" && !free) continue;
+          const alias = (v.aliases || "") + " " + (charMeta[k]?.aliases || "");
+          const school = v.tags?.school || "";
+          if (q && !k.toLowerCase().includes(q) && !alias.toLowerCase().includes(q) && !school.toLowerCase().includes(q)) {
+            continue;
+          }
+          const row = document.createElement("div");
+          row.className = "char-row" + (k === currentKey ? " active" : "");
+          row.onclick = () => {
+            switchTab("editTab", document.querySelector(".tab-btn"));
+            selectCharacter(k);
+          };
+          row.innerHTML = `
+            <img src="${resolveAvatar(k, v)}" alt="" onerror="this.src='assets/favicon.png';this.onerror=null;">
+            <div class="char-meta">
+              <div class="char-name">${k}</div>
+              <div class="char-sub">${school} · ${free ? "可认领空皮" : v.tags?.length + " / " + v.tags?.tendency}</div>
+            </div>
+            <span class="dot ${free ? "free" : "busy"}"></span>
+          `;
+          box.appendChild(row);
+        }
+      }
+
+      function parseDescParts(desc) {
+        const lines = String(desc || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+        let xp = "", warn = "", extra = [];
+        const hasWarn = lines.some((l) => /^雷区[:：]/i.test(l));
+        lines.forEach((l, idx) => {
+          if (/^xp[:：]/i.test(l)) xp = l.replace(/^xp[:：]\s*/i, "");
+          else if (/^雷区[:：]/i.test(l)) warn = l.replace(/^雷区[:：]\s*/i, "");
+          else if (idx === 0 && hasWarn) xp = l;
+          else extra.push(l);
+        });
+        return { xp, warn, extra: extra.join(" / ") };
+      }
+
+      function selectCharacter(key) {
+        currentKey = key;
+        renderSideList();
+        const item = fullData.database[key];
+        if (!item) return;
+
+        document.getElementById("edTitle").innerText = `编辑角色：${key}`;
+        document.getElementById("edBody").style.display = "block";
+        const free = isFree(item);
+        document.getElementById("vacateBtn").style.display = free ? "none" : "inline-flex";
+        document.getElementById("edStatus").value = free ? "free" : "busy";
+        document.getElementById("edSchool").value = item.tags?.school || "";
+
+        const parts = free ? { xp: "", warn: "", extra: "" } : parseDescParts(item.desc);
+        document.getElementById("edXp").value = parts.xp;
+        document.getElementById("edWarn").value = parts.warn;
+        document.getElementById("edExtra").value = parts.extra;
+
+        const lens = String(item.tags?.length || "").split("/");
+        document.querySelectorAll("#edLengths .cap-check").forEach((el) => {
+          el.classList.toggle("checked", lens.includes(el.dataset.val));
+        });
+
+        document.getElementById("edTendency").value = item.tags?.tendency || "皆可";
+        document.getElementById("edContent").value = item.tags?.content === "有粮" ? "有粮" : "无粮";
+        onStatusSelectChange();
+      }
+
+      function onStatusSelectChange() {
+        const isBusy = document.getElementById("edStatus").value === "busy";
+        document.getElementById("busyFields").style.display = isBusy ? "block" : "none";
+      }
+
+      function toggleCap(el) {
+        el.classList.toggle("checked");
+      }
+
+      function normalizeComma(str) {
+        return String(str || "").trim().replace(/，/g, ",");
+      }
+
+      function saveCurrentCharacter() {
+        if (!currentKey || !fullData.database[currentKey]) return;
+        const item = fullData.database[currentKey];
+        const status = document.getElementById("edStatus").value;
+        const school = document.getElementById("edSchool").value.trim().replace(/（/g, "(").replace(/）/g, ")");
+        if (!school) return showToast("所属学院不能为空！");
+
+        item.tags.school = school;
+        if (status === "free") {
+          item.desc = "目前无人认领\n状态: 未被占用";
+          item.tags.length = "待定";
+          item.tags.tendency = "待定";
+          item.tags.content = "无粮";
+        } else {
+          const xp = normalizeComma(document.getElementById("edXp").value);
+          const warn = normalizeComma(document.getElementById("edWarn").value) || "无";
+          const extra = document.getElementById("edExtra").value.trim();
+          if (!xp) return showToast("请填写偏好 XP！");
+
+          const selectedLens = Array.from(document.querySelectorAll("#edLengths .cap-check.checked")).map(
+            (e) => e.dataset.val
+          );
+          if (!selectedLens.length) return showToast("请至少选择一项对戏长度！");
+
+          item.desc = `XP:${xp}\n雷区:${warn}` + (extra ? `\n${extra}` : "");
+          item.tags.length = selectedLens.join("/");
+          item.tags.tendency = document.getElementById("edTendency").value;
+          item.tags.content = document.getElementById("edContent").value;
+        }
+
+        markDirty();
+        refreshAllViews();
+        showToast(`✓ 已保存「${currentKey}」`);
+      }
+
+      function vacateCurrent() {
+        if (!currentKey || !fullData.database[currentKey]) return;
+        const item = fullData.database[currentKey];
+        item.desc = "目前无人认领\n状态: 未被占用";
+        item.tags.length = "待定";
+        item.tags.tendency = "待定";
+        item.tags.content = "无粮";
+        markDirty();
+        refreshAllViews();
+        showToast(`✓ 已将「${currentKey}」重置为空皮`);
+      }
+
+      function populateSelects() {
+        const auditSel = document.getElementById("auditTargetChar");
+        const fromSel = document.getElementById("swapFromSelect");
+        const toSel = document.getElementById("swapToSelect");
+        const secSel = document.getElementById("newCharSection");
+
+        auditSel.innerHTML = "";
+        fromSel.innerHTML = "";
+        toSel.innerHTML = "";
+        secSel.innerHTML = "";
+
+        for (const [k, v] of Object.entries(fullData.database || {})) {
+          if (v?.tags?.school === "分割线") {
+            const opt = new Option(k, k);
+            secSel.add(opt);
+            continue;
+          }
+          if (isDivider(k, v)) continue;
+          const free = isFree(v);
+          auditSel.add(new Option(`${k} (${free ? "空皮" : "已占"} · ${v.tags?.school})`, k));
+          if (!free) fromSel.add(new Option(`${k} (${v.tags?.school})`, k));
+          else toSel.add(new Option(`${k} (${v.tags?.school})`, k));
+        }
+      }
+
+      function extractAuditFields(raw) {
+        const getLine = (re) => {
+          const m = raw.match(re);
+          return m ? m[1].trim() : "";
+        };
+        const charName = getLine(/意向角色[:：]\s*(.+)/);
+        let tendency = getLine(/1\.\s*倾向[:：]\s*(.+)/).replace(/\s+/g, "");
+        const xp = normalizeComma(getLine(/2\.\s*XP[:：]\s*(.+)/i));
+        const warn = normalizeComma(getLine(/3\.\s*雷区[:：]\s*(.+)/)) || "无";
+        const length = getLine(/4\.\s*长度[:：]\s*(.+)/)
+          .split(/[\/／、,，\s]+/)
+          .filter((x) => ["句", "段", "长段", "屏"].includes(x))
+          .join("/");
+
+        if (charName && fullData.database[charName]) {
+          document.getElementById("auditTargetChar").value = charName;
+        }
+        return { charName, tendency: tendency || "皆可", xp, warn, length: length || "句/段" };
+      }
+
+      document.getElementById("rawAuditText").addEventListener("input", (e) => {
+        extractAuditFields(e.target.value);
+      });
+
+      function parseAuditPreview() {
+        const raw = document.getElementById("rawAuditText").value;
+        const res = extractAuditFields(raw);
+        const target = document.getElementById("auditTargetChar").value;
+        document.getElementById("auditPreviewBox").innerHTML =
+          `识别结果 → 目标角色：<strong>${target}</strong> | 倾向：<strong>${res.tendency}</strong> | 长度：<strong>${res.length}</strong><br>XP：${res.xp || "(未识别到)"}<br>雷区：${res.warn}`;
+      }
+
+      function applyAuditToCharacter() {
+        const raw = document.getElementById("rawAuditText").value.trim();
+        if (!raw) return showToast("请先粘贴审核卡内容！");
+        const res = extractAuditFields(raw);
+        const target = document.getElementById("auditTargetChar").value;
+        if (!target || !fullData.database[target]) return showToast("请选择有效的目标角色！");
+        if (!res.xp) return showToast("未从文本中识别到 2. XP 内容，请检查格式！");
+
+        const item = fullData.database[target];
+        item.desc = `XP:${res.xp}\n雷区:${res.warn}`;
+        item.tags.length = res.length;
+        item.tags.tendency = res.tendency;
+        if (!item.tags.content || item.tags.content === "隐藏") item.tags.content = "无粮";
+
+        document.getElementById("rawAuditText").value = "";
+        markDirty();
+        currentKey = target;
+        refreshAllViews();
+        showToast(`✓ 已将审核卡一键录入「${target}」！`);
+      }
+
+      function executeSafeSwap() {
+        const fromKey = document.getElementById("swapFromSelect").value;
+        const toKey = document.getElementById("swapToSelect").value;
+        if (!fromKey || !toKey) return showToast("请选择迁出角色与迁入空皮角色！");
+        const src = fullData.database[fromKey];
+        const dst = fullData.database[toKey];
+
+        dst.desc = src.desc;
+        dst.tags.length = src.tags.length;
+        dst.tags.tendency = src.tags.tendency;
+        dst.tags.content = src.tags.content;
+
+        src.desc = "目前无人认领\n状态: 未被占用";
+        src.tags.length = "待定";
+        src.tags.tendency = "待定";
+        src.tags.content = "无粮";
+
+        markDirty();
+        currentKey = toKey;
+        refreshAllViews();
+        showToast(`✓ 安全换皮成功：${fromKey} → ${toKey}`);
+      }
+
+      function addNewCharacter() {
+        const sec = document.getElementById("newCharSection").value;
+        const name = document.getElementById("newCharName").value.trim();
+        const school = document.getElementById("newCharSchool").value.trim().replace(/（/g, "(").replace(/）/g, ")");
+        const avatar = document.getElementById("newCharAvatar").value.trim();
+        const aliases = document.getElementById("newCharAliases").value.trim();
+
+        if (!name || !school) return showToast("请填写角色全名与所属学院！");
+        if (fullData.database[name]) return showToast(`角色「${name}」已存在于皮表中！`);
+
+        const newObj = {
+          ...(avatar ? { avatar } : {}),
+          ...(aliases ? { aliases } : {}),
+          desc: "目前无人认领\n状态: 未被占用",
+          tags: { school, length: "待定", tendency: "待定", content: "无粮" },
+        };
+
+        const entries = Object.entries(fullData.database);
+        const sIdx = entries.findIndex(([k]) => k === sec);
+        let insertAt = entries.length;
+        if (sIdx !== -1) {
+          for (let i = sIdx + 1; i < entries.length; i++) {
+            if (entries[i][1]?.tags?.school === "分割线") {
+              insertAt = i;
+              break;
+            }
+          }
+        }
+        entries.splice(insertAt, 0, [name, newObj]);
+        fullData.database = Object.fromEntries(entries);
+
+        document.getElementById("newCharName").value = "";
+        document.getElementById("newCharAvatar").value = "";
+        document.getElementById("newCharAliases").value = "";
+        markDirty();
+        currentKey = name;
+        refreshAllViews();
+        showToast(`✓ 已新增角色「${name}」至 ${sec}`);
+      }
+
+      function renderWishEditor() {
+        const box = document.getElementById("wishEditorList");
+        const list = fullData.wishData || [];
+        box.innerHTML = "";
+        list.forEach((w, idx) => {
+          const row = document.createElement("div");
+          row.className = "wish-item-row";
+          row.innerHTML = `
+            <input type="text" value="${(w.author || "").replace(/"/g, "&quot;")}" placeholder="署名/昵称" oninput="updateWish(${idx}, 'author', this.value)" />
+            <input type="text" value="${(w.text || "").replace(/"/g, "&quot;")}" placeholder="愿望内容" oninput="updateWish(${idx}, 'text', this.value)" />
+            <button type="button" class="danger" onclick="removeWish(${idx})">删除</button>
+          `;
+          box.appendChild(row);
+        });
+      }
+
+      function updateWish(idx, field, val) {
+        fullData.wishData[idx][field] = val;
+        markDirty();
+      }
+      function addWishRow() {
+        fullData.wishData.push({ text: "", author: "" });
+        markDirty();
+        renderWishEditor();
+      }
+      function removeWish(idx) {
+        fullData.wishData.splice(idx, 1);
+        markDirty();
+        renderWishEditor();
+      }
+
+      function renderHealthReport() {
+        const issues = [];
+        for (const [k, v] of Object.entries(fullData.database || {})) {
+          if (isDivider(k, v)) continue;
+          const free = isFree(v);
+          const s = v.tags?.school || "";
+          if (/[（）]|\)\)|\(\(|格黑那/.test(s)) {
+            issues.push(`❌ 角色「${k}」学院标签疑似笔误：${s}`);
+          }
+          if (!free && (v.tags?.length === "待定" || v.tags?.tendency === "待定")) {
+            issues.push(`⚠️ 已入驻角色「${k}」的长度或倾向仍为「待定」`);
+          }
+          if (free && (v.tags?.length !== "待定" || v.tags?.tendency !== "待定")) {
+            issues.push(`⚠️ 空皮角色「${k}」残留了非待定标签`);
+          }
+        }
+        (fullData.wishData || []).forEach((w, i) => {
+          if (!w.text?.trim() || !w.author?.trim()) {
+            issues.push(`❌ 许愿墙第 ${i + 1} 条存在空白署名或空白内容`);
+          }
+        });
+        document.getElementById("healthOutput").innerHTML = issues.length
+          ? issues.map((x) => `<div style="margin-bottom:6px">${x}</div>`).join("")
+          : `<div style="color:var(--ok);font-weight:700">✓ 当前内存中的皮表数据零格式错误，可放心导出！</div>`;
+      }
+
+      function switchTab(id, btn) {
+        document.querySelectorAll(".panel-section").forEach((s) => s.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        if (btn) btn.classList.add("active");
+      }
+
+      function buildFormattedJson() {
+        return JSON.stringify(fullData, null, 2) + "\n";
+      }
+
+      function downloadDataJson() {
+        const blob = new Blob([buildFormattedJson()], { type: "application/json;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "data.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        isDirty = false;
+        const pill = document.getElementById("changePill");
+        pill.className = "pill ok";
+        pill.innerText = "✓ 已导出最新 data.json";
+        showToast("✓ 标准格式 data.json 已开始下载！");
+      }
+
+      function copyJsonAndOpenGithub() {
+        navigator.clipboard.writeText(buildFormattedJson()).then(() => {
+          showToast("✓ 完整 data.json 已复制！正在打开 GitHub dev 编辑页...");
+          setTimeout(() => {
+            window.open("https://github.com/Polytropic-Kirara/Peroro-menu/edit/dev/index/data.json", "_blank");
+          }, 500);
+        });
+      }
+
+      document.getElementById("sideSearch").addEventListener("input", renderSideList);
+      document.getElementById("importFile").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            fullData = JSON.parse(reader.result);
+            markDirty();
+            refreshAllViews();
+            showToast("✓ 本地 JSON 导入成功！");
+          } catch (err) {
+            showToast("JSON 解析失败：" + err.message);
+          }
+        };
+        reader.readAsText(file, "utf-8");
+      });
+
+      init();
+    </script>
+  </body>
+</html>
