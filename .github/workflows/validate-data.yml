@@ -1,0 +1,30 @@
+name: 皮表数据与资源自动体检
+
+on:
+  push:
+    branches:
+      - dev
+      - main
+  pull_request:
+    branches:
+      - main
+      - dev
+
+permissions:
+  contents: read
+
+jobs:
+  validate-data:
+    name: 校验 data.json / 学院归属 / 头像资源 / 页面脚本
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 执行全量数据与资源防错体检
+        run: node scripts/maintain.mjs check --ci
